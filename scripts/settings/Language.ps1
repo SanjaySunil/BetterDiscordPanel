@@ -48,6 +48,10 @@ ElseIf ($config.language -eq 'nl') {
 	$locales = (Get-Content '../../locales/nl/panel.json' -Raw) | ConvertFrom-Json
 }
 
+ElseIf ($config.language -eq 'tr') {
+	$locales = (Get-Content '../../locales/tr/panel.json' -Raw) | ConvertFrom-Json
+}
+
 Else {
     Start-Sleep -Seconds 0.1
     Write-Host "[ERROR]: INVALID LANGUAGE."
@@ -112,6 +116,12 @@ $choices.Add((
             "&8 Dutch",
         "Select Dutch."
     ))
+    $choices.Add((
+      New-Object Management.Automation.Host.ChoiceDescription `
+          -ArgumentList `
+          "&9 Turkish",
+      "Select Turkish."
+  ))
 <#---------------------------------------
 $choices.Add((
         New-Object Management.Automation.Host.ChoiceDescription `
@@ -188,7 +198,7 @@ switch ($selection) {
         Start-Sleep -s 2
         .\Settings.ps1
     }
-	7 {
+	  7 {
         $locales = (Get-Content "../../config/config.json" -Raw) | ConvertFrom-Json
         $locales.language='nl'
         $locales | ConvertTo-Json -depth 32| set-content '../../config/config.json'
@@ -197,6 +207,14 @@ switch ($selection) {
         .\Settings.ps1
     }
     8 {
+        $locales = (Get-Content "../../config/config.json" -Raw) | ConvertFrom-Json
+        $locales.language='tr'
+        $locales | ConvertTo-Json -depth 32| set-content '../../config/config.json'
+        Write-Host "Successfully changed language to Turkish!"
+        Start-Sleep -s 2
+        .\Settings.ps1
+    }
+    9 {
         .\Settings.ps1
     }
 }
